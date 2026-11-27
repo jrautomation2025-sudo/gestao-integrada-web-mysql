@@ -12,6 +12,17 @@ $user_id = $_SESSION['tenant_id'] ?? $_SESSION['user_id'] ?? $_SESSION['user']['
 //    exit;
 //}
 
+$formatter = new IntlDateFormatter(
+    'pt_BR',
+    IntlDateFormatter::FULL,
+    IntlDateFormatter::NONE,
+    'America/Recife',
+    IntlDateFormatter::GREGORIAN,
+    'MMMM' // Nome completo (use 'MMM' para abreviado, ex: nov)
+);
+
+$nomeMes = $formatter->format(new DateTime()); // Ex: novembro
+
 // Lida com requisições AJAX (Salvar Meses e Configuração de Clientes)
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
     header('Content-Type: application/json');
@@ -46,7 +57,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
             if ($clienteInfo) {
                 $nomeMembro = $clienteInfo['nome'];
                 $valorMensalidade = $clienteInfo['valor_mensalidade'] ?? 0.00;
-                $descricaoTransacao = "Pagamento de mesalidade do irmão " . $nomeMembro;
+                $descricaoTransacao = "Pagamento de mesalidade do irmão " . $nomeMembro . "(" . $nomeMes . ")";
                 
                 $diaAtual = (int)date('j'); 
                 // Verifica se o dia atual está na lista (1, 2 ou 3)
