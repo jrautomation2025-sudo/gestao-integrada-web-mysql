@@ -57,7 +57,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
             if ($clienteInfo) {
                 $nomeMembro = $clienteInfo['nome'];
                 $valorMensalidade = $clienteInfo['valor_mensalidade'] ?? 0.00;
-                $descricaoTransacao = "Pagamento de mesalidade do irmão " . $nomeMembro . " " "(" . $nomeMes . ")";
+                $descricaoTransacao = "Pagamento de mesalidade do irmão " . $nomeMembro . " (" . $nomeMes . ")";
                 
                 $diaAtual = (int)date('j'); 
                 // Verifica se o dia atual está na lista (1, 2 ou 3)
