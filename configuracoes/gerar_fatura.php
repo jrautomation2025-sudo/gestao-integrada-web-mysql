@@ -4,8 +4,7 @@
 //ini_set('display_startup_errors', 1);
 //error_reporting(E_ALL);
 
-// Carrega o autoloader nativo do DomPDF (instalação manual)
-require 'dompdf/autoload.inc.php';
+require __DIR__ . '/vendor/autoload.php';
 require 'Pix.php';
 
 use Dompdf\Dompdf;
@@ -92,8 +91,8 @@ $html = '
 
 // 5. INICIA O DOMPDF E GERA O ARQUIVO
 $options = new Options();
-// Permite que o DomPDF faça o download da imagem do QR Code gerada pela API
-$options->set('isRemoteEnabled', true); 
+$options->set('isRemoteEnabled', true);
+$options->setAllowedRemoteHosts(['quickchart.io']);
 
 $dompdf = new Dompdf($options);
 $dompdf->loadHtml($html);

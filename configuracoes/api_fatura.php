@@ -11,7 +11,7 @@ header("Access-Control-Allow-Origin: *");
 header("Content-Type: application/json; charset=UTF-8");
 header("Access-Control-Allow-Methods: POST");
 
-require 'dompdf/autoload.inc.php';
+require __DIR__ . '/vendor/autoload.php';
 require 'Pix.php';
 
 // Tenta ler como JSON puro
@@ -251,7 +251,8 @@ if (!empty($dados->nome_cliente) && !empty($dados->valor) && !empty($dados->usua
 
     // 5. GERA O PDF EM MEMÓRIA
     $options = new \Dompdf\Options();
-    $options->set('isRemoteEnabled', true); 
+    $options->set('isRemoteEnabled', true);
+    $options->setAllowedRemoteHosts(['quickchart.io']);
     $dompdf = new \Dompdf\Dompdf($options);
     $dompdf->loadHtml($html);
     $dompdf->setPaper('A4', 'portrait');
