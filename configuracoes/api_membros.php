@@ -155,7 +155,7 @@ elseif ($metodo === 'GET' && $action === 'membros') {
                                     WHERE c.usuario_id = ?
                                     AND c.recolhe = 'Sim'
                                     AND m.status in ('NOK','Pendente')
-                                    AND m.mes < ?
+                                    AND (m.mes < ? OR m.mes = 12)
                                     AND m.ano = ?
                                     AND c.duplo_filiado = 'Não'
                                     ORDER BY c.nome ASC, m.mes ASC");
@@ -186,7 +186,7 @@ elseif ($metodo === 'GET' && $action === 'filiado') {
                                     WHERE c.usuario_id = ?
                                     AND c.recolhe = 'Sim'
                                     AND m.status in ('NOK','Pendente')
-                                    AND m.mes < ?
+                                    AND (m.mes < ? OR m.mes = 12)
                                     AND m.ano = ?
                                     AND c.duplo_filiado = 'Sim'
                                     ORDER BY c.nome ASC, m.mes ASC");
