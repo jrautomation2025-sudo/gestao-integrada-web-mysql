@@ -144,6 +144,7 @@ elseif ($metodo === 'GET' && $action === 'membros') {
 
     $user_id = $_GET['user_id'] ?? null;
     $mes = $_GET['mes'] ?? null;
+    $ano = $_GET['ano'] ?? null;
 
     try {
         if ($user_id && $mes) {
@@ -155,9 +156,10 @@ elseif ($metodo === 'GET' && $action === 'membros') {
                                     AND c.recolhe = 'Sim'
                                     AND m.status in ('NOK','Pendente')
                                     AND m.mes < ?
+                                    AND m.ano = ?
                                     AND c.duplo_filiado = 'Não'
                                     ORDER BY c.nome ASC, m.mes ASC");
-            $stmt->execute([$user_id,$mes]);
+            $stmt->execute([$user_id,$mes,$ano]);
             $membros = $stmt->fetchAll(PDO::FETCH_ASSOC);
             echo json_encode($membros ?: ['erro' => 'Dados não encontrado']);
         } else {
@@ -173,6 +175,7 @@ elseif ($metodo === 'GET' && $action === 'filiado') {
 
     $user_id = $_GET['user_id'] ?? null;
     $mes = $_GET['mes'] ?? null;
+    $ano = $_GET['ano'] ?? null;
 
     try {
         if ($user_id && $mes) {
@@ -184,9 +187,10 @@ elseif ($metodo === 'GET' && $action === 'filiado') {
                                     AND c.recolhe = 'Sim'
                                     AND m.status in ('NOK','Pendente')
                                     AND m.mes < ?
+                                    AND m.ano = ?
                                     AND c.duplo_filiado = 'Sim'
                                     ORDER BY c.nome ASC, m.mes ASC");
-            $stmt->execute([$user_id,$mes]);
+            $stmt->execute([$user_id,$mes,$ano]);
             $membros = $stmt->fetchAll(PDO::FETCH_ASSOC);
             echo json_encode($membros ?: ['erro' => 'Dados não encontrado']);
         } else {
